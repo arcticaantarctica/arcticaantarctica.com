@@ -166,7 +166,7 @@ main > :first-child { margin-top: 0; }
 .toc-open, .settings-panel:not([hidden]) { display: flex; }
 .toc-container ul, .settings-panel-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 .toc-container ul { list-style: none; margin: 0; padding: 0; }
-.toc-container li a, .settings-panel .toc-button {
+.toc-container li a:not(:where(.toc-controls *)), .settings-panel .toc-button {
   align-items: center;
   background: transparent;
   border: 0;
@@ -183,16 +183,12 @@ main > :first-child { margin-top: 0; }
   width: 100%;
 }
 .settings-panel .toc-button { cursor: pointer; }
-.toc-container li a:hover, .settings-panel .toc-button:hover { background: var(--grey2); color: var(--white); }
-.toc-container a:hover .icons, .toc-button:hover .icons { opacity: 1; }
-.toc-container li a[aria-current="page"] { background: var(--grey2); color: var(--color1); }
+.toc-container li a:not(:where(.toc-controls *)):hover, .settings-panel .toc-button:hover { background: var(--grey2); color: var(--white); }
+.toc-container a:not(:where(.toc-controls *)):hover .icons, .toc-button:hover .icons { opacity: 1; }
+.toc-container li a:not(:where(.toc-controls *))[aria-current="page"] { background: var(--grey2); color: var(--color1); }
 .settings-panel .button-on { color: var(--color1); }
 .settings-panel button:disabled, .toc-container button:disabled { cursor: default; opacity: 0.5; }
-.toc-controls { align-items: center; display: flex; justify-content: center; padding: 10px; }
-.toc-controls .settings-toggle { color: var(--white); }
-.toc-controls .settings-toggle:hover, .site-play-controls .settings-toggle:hover { background: var(--grey2); }
-.toc-controls .settings-toggle.button-on { color: var(--color1); }
-.toc-controls a[aria-current="page"] { background: var(--grey2); color: var(--color1); }
+.site-play-controls .settings-toggle:hover { background: var(--grey2); }
 .site-play-controls { align-items: center; display: flex; gap: 16px; }
 .toc-close-wrap { display: flex; justify-content: center; padding: 10px 10px 24px; }
 #settings-feedback { margin: 10px; }

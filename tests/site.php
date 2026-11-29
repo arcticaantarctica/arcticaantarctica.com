@@ -70,7 +70,7 @@ if (($argv[1] ?? '') === '--http') {
     $nextControlPosition = strpos($html, 'id="next-site-button"');
     $releasesPosition = strpos($html, '<li><a href="/releases"');
     check($homeControlPosition !== false && $previousControlPosition !== false && $playControlPosition !== false && $nextControlPosition !== false && $releasesPosition !== false
-        && $homeControlPosition < $previousControlPosition && $previousControlPosition < $playControlPosition && $playControlPosition < $nextControlPosition && $nextControlPosition < $releasesPosition, 'Place Home and page playback controls before the Releases link without extra section spacing');
+        && $homeControlPosition < $previousControlPosition && $previousControlPosition < $playControlPosition && $playControlPosition < $nextControlPosition && $nextControlPosition < $releasesPosition, 'Place Home and page playback controls before the Releases link');
     $settingsPanelPosition = strpos($html, '<div id="settings-panel"');
     check($settingsPanelPosition !== false && strpos($html, 'id="play-site-button"', $settingsPanelPosition) === false, 'Keep page playback controls out of Settings');
 
