@@ -107,12 +107,7 @@ async function shareCurrentPage() {
 
 function resetSettings() {
   localStorage.clear();
-  const url = new URL(window.location.href);
-  if (url.pathname === '/releases') {
-    url.searchParams.delete('view');
-    url.searchParams.delete('artist');
-  }
-  window.location.replace(url.href);
+  window.location.reload();
 }
 
 function setupSitePlay() {
