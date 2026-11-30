@@ -218,7 +218,7 @@ function setupResizableTables() {
     table.addEventListener('pointermove', (event) => {
       if (resizingHeader) {
         if (Math.abs(event.clientX - startX) > 3) resizeMoved = true;
-        const width = Math.max(48, startWidth + event.clientX - startX);
+        const width = Math.max(24, startWidth + event.clientX - startX);
         const widthChange = width - startWidth;
         resizingHeader.dataset.columnWidth = String(Math.round(width));
         resizingHeader.style.width = `${Math.round(width)}px`;
