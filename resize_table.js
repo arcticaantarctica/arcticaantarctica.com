@@ -93,7 +93,8 @@ function setupResizableTables() {
     const getResizeEdgeWidth = (event) => event.pointerType === 'touch' ? 24 : 8;
     const getMinimumTableWidth = () => {
       const minimumWidth = getComputedStyle(table).minWidth;
-      return Math.max(table.parentElement?.clientWidth || 0,
+      const allowNarrowTable = Boolean(table.closest?.('.updates-scroll'));
+      return Math.max(allowNarrowTable ? 0 : (table.parentElement?.clientWidth || 0),
         minimumWidth?.endsWith('px') ? parseFloat(minimumWidth) : 0);
     };
     const rebaseColumnWidths = (headers, updateDefaults = false) => {
