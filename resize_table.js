@@ -281,14 +281,19 @@ function setupResizableTables() {
         suppressSortClick = true;
         setTimeout(() => { suppressSortClick = false; }, 0);
       }
-      finishResize();
-      if (!header) return;
+      if (!header) {
+        finishResize();
+        return;
+      }
 
       if (resizeMoved) {
         saveTableColumnWidths(table);
+        finishResize();
         lastTouchResizeTap = null;
         return;
       }
+
+      finishResize();
       if (event.pointerType !== 'touch') return;
 
       const now = event.timeStamp;
@@ -301,13 +306,13 @@ function setupResizableTables() {
     });
     table.addEventListener('pointercancel', () => {
       const changed = Boolean(resizingHeader && resizeMoved);
-      finishResize();
       if (changed) saveTableColumnWidths(table);
+      finishResize();
     });
     table.addEventListener('lostpointercapture', () => {
       const changed = Boolean(resizingHeader && resizeMoved);
-      finishResize();
       if (changed) saveTableColumnWidths(table);
+      finishResize();
     });
     table.addEventListener('tableviewchange', () => {
       finishResize();
