@@ -9,8 +9,13 @@
 .updates table {
   border-collapse: collapse;
   min-width: 0;
+  table-layout: fixed;
   text-align: left;
   width: 100%;
+}
+
+.updates table.resizable-columns {
+  min-width: 0;
 }
 
 .updates th,
