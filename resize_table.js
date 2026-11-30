@@ -5,10 +5,11 @@ const TABLE_COLUMN_WIDTHS_STORAGE_PREFIX = 'site.table-column-widths.v1:';
 function getTableColumnWidthsStorageKey(table) {
   const explicitKey = table.dataset.columnWidthsKey || table.id;
   const pageKey = (window.location?.pathname || '/').replace(/\/$/, '') || '/';
-  if (explicitKey) return `${TABLE_COLUMN_WIDTHS_STORAGE_PREFIX}${pageKey}:${explicitKey}`;
+  const modeKey = table.dataset.referenceMode ? `:${table.dataset.referenceMode}` : '';
+  if (explicitKey) return `${TABLE_COLUMN_WIDTHS_STORAGE_PREFIX}${pageKey}:${explicitKey}${modeKey}`;
 
   const tables = [...document.querySelectorAll('table')];
-  return `${TABLE_COLUMN_WIDTHS_STORAGE_PREFIX}${pageKey}:table-${tables.indexOf(table)}`;
+  return `${TABLE_COLUMN_WIDTHS_STORAGE_PREFIX}${pageKey}:table-${tables.indexOf(table)}${modeKey}`;
 }
 
 function getTableColumnKey(header, index) {
