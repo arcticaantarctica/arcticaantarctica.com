@@ -72,6 +72,7 @@ function resetResizableTables() {
 window.TableControls = {
   reset: resetResizableTables
 };
+window.PekoTables = window.TableControls;
 
 function setupResizableTables() {
   document.querySelectorAll('table').forEach((table) => {
@@ -89,6 +90,8 @@ function setupResizableTables() {
     let defaultsAreFinalized = false;
     let suppressSortClick = false;
     let previousMinimumTableWidth = 0;
+    let resizeFillHeader = null;
+    let resizeFillStartWidth = 0;
 
     const getResizeEdgeWidth = (event) => event.pointerType === 'touch' ? 24 : 8;
     const getMinimumTableWidth = () => {
@@ -155,9 +158,17 @@ function setupResizableTables() {
         rebaseColumnWidths(headers);
       }
 
-      const syncedWidth = headers.reduce((width, header) => {
+      let syncedWidth = headers.reduce((width, header) => {
         return width + Number(header.dataset.columnWidth || 0);
       }, 0);
+      const updatesWidth = table.closest?.('.updates-scroll')?.clientWidth || 0;
+      if (updatesWidth > syncedWidth && headers.length) {
+        const fillHeader = headers[0];
+        const fillWidth = Number(fillHeader.dataset.columnWidth || 0) + updatesWidth - syncedWidth;
+        fillHeader.dataset.columnWidth = String(fillWidth);
+        fillHeader.style.width = `${fillWidth}px`;
+        syncedWidth = updatesWidth;
+      }
       if (syncedWidth > 0) table.style.width = `${Math.max(syncedWidth, minimumTableWidth)}px`;
     };
 
@@ -165,8 +176,27 @@ function setupResizableTables() {
       if (!resizingHeader) return;
       setResizingColumn(resizingHeader, false);
       resizingHeader = null;
+      resizeFillHeader = null;
+      resizeFillStartWidth = 0;
       syncColumnWidths();
     };
+
+    const fillUpdatesTableWidth = (excludedHeader = null) => {
+      const headers = getVisibleHeaders();
+      const availableWidth = table.closest?.('.updates-scroll')?.clientWidth || 0;
+      if (!availableWidth || !headers.length) return;
+
+      const totalWidth = headers.reduce((width, header) => width + Number(header.dataset.columnWidth || 0), 0);
+      if (totalWidth >= availableWidth) return;
+
+      const fillHeader = headers.find(header => header !== excludedHeader) || headers[0];
+      const fillWidth = Number(fillHeader.dataset.columnWidth || 0) + availableWidth - totalWidth;
+      fillHeader.dataset.columnWidth = String(fillWidth);
+      fillHeader.style.width = `${fillWidth}px`;
+      table.style.width = `${availableWidth}px`;
+    };
+
+
 
     const updateResizeGuide = (header) => {
       const left = header.getBoundingClientRect().right - table.getBoundingClientRect().left - table.clientLeft;
@@ -223,7 +253,20 @@ function setupResizableTables() {
         const widthChange = width - startWidth;
         resizingHeader.dataset.columnWidth = String(Math.round(width));
         resizingHeader.style.width = `${Math.round(width)}px`;
-        table.style.width = `${Math.max(getMinimumTableWidth(), Math.round(startTableWidth + widthChange))}px`;
+
+        if (resizeFillHeader) {
+          const fillWidth = Math.max(48, resizeFillStartWidth - widthChange);
+          const absorbedChange = resizeFillStartWidth - fillWidth;
+          resizeFillHeader.dataset.columnWidth = String(Math.round(fillWidth));
+          resizeFillHeader.style.width = `${Math.round(fillWidth)}px`;
+          table.style.width = `${Math.max(
+            getMinimumTableWidth(),
+            Math.round(startTableWidth + widthChange - absorbedChange)
+          )}px`;
+        } else {
+          table.style.width = `${Math.max(getMinimumTableWidth(), Math.round(startTableWidth + widthChange))}px`;
+        }
+
         updateResizeGuide(resizingHeader);
         return;
       }
@@ -271,6 +314,14 @@ function setupResizableTables() {
       startX = event.clientX;
       startWidth = bounds.width;
       startTableWidth = table.getBoundingClientRect().width;
+      resizeFillHeader = null;
+      resizeFillStartWidth = 0;
+
+      if (table.closest?.('.updates-scroll') && headers.length > 1) {
+        resizeFillHeader = headers[0] !== header ? headers[0] : headers[headers.length - 1];
+        resizeFillStartWidth = resizeFillHeader.getBoundingClientRect().width;
+      }
+
       resizeMoved = false;
       setResizingColumn(header, true);
       header.setPointerCapture(event.pointerId);
@@ -288,6 +339,7 @@ function setupResizableTables() {
       }
 
       if (resizeMoved) {
+        fillUpdatesTableWidth(header);
         saveTableColumnWidths(table);
         finishResize();
         lastTouchResizeTap = null;
@@ -306,13 +358,21 @@ function setupResizableTables() {
       }
     });
     table.addEventListener('pointercancel', () => {
-      const changed = Boolean(resizingHeader && resizeMoved);
-      if (changed) saveTableColumnWidths(table);
+      const header = resizingHeader;
+      const changed = Boolean(header && resizeMoved);
+      if (changed) {
+        fillUpdatesTableWidth(header);
+        saveTableColumnWidths(table);
+      }
       finishResize();
     });
     table.addEventListener('lostpointercapture', () => {
-      const changed = Boolean(resizingHeader && resizeMoved);
-      if (changed) saveTableColumnWidths(table);
+      const header = resizingHeader;
+      const changed = Boolean(header && resizeMoved);
+      if (changed) {
+        fillUpdatesTableWidth(header);
+        saveTableColumnWidths(table);
+      }
       finishResize();
     });
     table.addEventListener('tableviewchange', () => {
