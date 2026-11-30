@@ -106,8 +106,15 @@ async function shareCurrentPage() {
 }
 
 function resetSettings() {
-  localStorage.clear();
-  window.location.reload();
+  if (typeof localStorage.clear === 'function') {
+    localStorage.clear();
+  } else {
+    ['mode', 'global.theme', 'global.background_enabled', 'global.toc_sidebar_open', 'global.settings_sidebar_open']
+      .forEach((key) => localStorage.removeItem?.(key));
+  }
+
+  if (typeof window.location.reload === 'function') window.location.reload();
+  else window.location.replace?.(window.location.href);
 }
 
 function setupSitePlay() {
