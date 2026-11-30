@@ -8,7 +8,7 @@
 
 .updates table {
   border-collapse: collapse;
-  min-width: 700px;
+  min-width: 0;
   text-align: left;
   width: 100%;
 }
