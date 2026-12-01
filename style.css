@@ -243,7 +243,6 @@ body.toc-lock, body.settings-lock { overflow: hidden; }
 .external-link-icon { display: inline-block; fill: currentColor; height: 16px; vertical-align: baseline; width: 16px; }
 footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .footer-socials { display: flex; gap: 16px; justify-content: center; margin-top: 16px; }
-.footer-socials a:visited { color: var(--color1); }
 .footer-branding { margin-top: 16px; }
 .footer-logo { display: inline-block; margin-top: 16px; max-width: 100%; }
 .footer-logo img { display: block; height: 32px; max-width: 100%; width: auto; }
