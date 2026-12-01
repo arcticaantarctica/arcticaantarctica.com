@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (startX === null || event.pointerId !== pointerId) return;
     const dx = event.clientX - startX;
     const dy = event.clientY - startY;
-    const committed = horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 75;
+    const committed = horizontal && Math.abs(dx) > Math.abs(dy) && Math.abs(dx) >= 64;
     suppressClick = horizontal;
     reset();
     if (committed) {
