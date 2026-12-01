@@ -197,9 +197,9 @@ body.toc-lock, body.settings-lock { overflow: hidden; }
 .top-line {
   margin: 16px 0;
 }
-.home-feature { padding: 32px 16px; }
+.home-feature { padding: var(--text-panel-padding); }
 .brand-mark { display: block; height: auto; margin: 0 auto 24px; max-width: 100%; width: 288px; }
-.content-panel { margin: 16px 0; overflow-wrap: anywhere; padding: 16px; }
+.content-panel { margin: 16px 0; overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 .content-panel p:last-child { margin-bottom: 0; }
 .soundcloud-player { border: 0; display: block; margin: 0 auto; max-width: 480px; width: 100%; }
 .contact-panel { text-align: left; }
@@ -228,7 +228,7 @@ body.toc-lock, body.settings-lock { overflow: hidden; }
 .plain-list li + li { margin-top: 8px; }
 .event-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .event-card { margin: 0; padding: 0; }
-.event-details { padding: 16px; }
+.event-details { padding: var(--text-panel-padding); }
 .event-photo { aspect-ratio: 16 / 9; display: block; height: auto; max-width: 1024px; object-fit: cover; width: 100%; }
 .event-photo-link { display: block; }
 .event-metadata { margin: 0; }
