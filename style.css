@@ -298,3 +298,8 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 .events-table th[data-column-key="date"] { width: 115px; }
 .events-table .events-photo-column { text-align: center; width: 40px; }
 .events-photo-column :is(img, svg) { display: inline-block; height: 16px; object-fit: cover; vertical-align: middle; width: 16px; }
+
+/* Keep the optional backdrop neutral without altering event artwork. */
+html.site-background-enabled body > .site-background.background-photo {
+  filter: grayscale(1);
+}
