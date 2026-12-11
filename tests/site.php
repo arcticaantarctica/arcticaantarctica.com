@@ -139,18 +139,21 @@ if (($argv[1] ?? '') === '--http') {
         }
     }
     check(str_contains($page, 'aria-label="View: Grid. Switch to Details"'), 'Default to Grid with a single View control');
-    [$status, $detailsView] = response('/events?view=details&year=2016');
-    check($status === 200 && substr_count($detailsView, 'class="content-panel event-card"') === 2, 'Filter Details to the selected year');
-    check(str_contains($detailsView, 'aria-label="View: Details. Switch to Table"') && str_contains($detailsView, 'href="/events?view=table&amp;year=2016"'), 'Keep the year when cycling to Table');
-    [$status, $tableView] = response('/events?view=table&year=2016');
-    check($status === 200 && substr_count($tableView, '<time datetime="2016-') === 2, 'Keep the selected year in Table');
-    check(str_contains($tableView, 'aria-label="View: Table. Switch to Grid"') && str_contains($tableView, 'href="/events?year=2016"'), 'Keep the year when cycling to Grid');
+    check(substr_count($page, 'name="period"') === 3 && !str_contains($page, 'name="year"'), 'Offer only period filters');
+    [$status, $upcoming] = response('/events?period=upcoming');
+    check($status === 200 && str_contains($upcoming, 'value="upcoming" checked') && !str_contains($upcoming, 'class="content-panel event-card"'), 'Exclude past concerts from Upcoming');
+    [$status, $detailsView] = response('/events?view=details&period=previous');
+    check($status === 200 && substr_count($detailsView, 'class="content-panel event-card"') === 4, 'Filter Details to the selected period');
+    check(str_contains($detailsView, 'aria-label="View: Details. Switch to Table"') && str_contains($detailsView, 'href="/events?view=table&amp;period=previous"'), 'Keep the period when cycling to Table');
+    [$status, $tableView] = response('/events?view=table&period=previous');
+    check($status === 200 && substr_count($tableView, '<time datetime="20') === 4, 'Keep the selected period in Table');
+    check(str_contains($tableView, 'aria-label="View: Table. Switch to Grid"') && str_contains($tableView, 'href="/events?period=previous"'), 'Keep the period when cycling to Grid');
     check(str_contains($tableView, 'class="events-table sortable resizable-columns"') && str_contains($tableView, 'src="/sort_table.js?v='), 'Reuse table sorting and saved column resizing');
     check(!str_contains($detailsView, 'src="/sort_table.js?v='), 'Load the sorter only in Table view');
-    [$status, $eventFromTable] = response('/event?a=2016-10-29&view=table&year=2016');
-    check($status === 200 && str_contains($eventFromTable, 'href="/event?a=2016-05-21&amp;view=table&amp;year=2016" aria-label="Next event"'), 'Keep the view and year in adjacent event navigation');
-    check(str_contains($eventFromTable, 'href="/events?view=table&amp;year=2016" aria-label="Back to Table view"'), 'Return to the filtered Table');
-    foreach (['/events?view%5B%5D=table', '/events?year%5B%5D=2016', '/events?year=1900'] as $invalidView) {
+    [$status, $eventFromTable] = response('/event?a=2016-10-29&view=table&period=previous');
+    check($status === 200 && str_contains($eventFromTable, 'href="/event?a=2017-03-04&amp;view=table&amp;period=previous" aria-label="Next event"'), 'Keep the view and period in adjacent event navigation');
+    check(str_contains($eventFromTable, 'href="/events?view=table&amp;period=previous" aria-label="Back to Table view"'), 'Return to the filtered Table');
+    foreach (['/events?view%5B%5D=table', '/events?period%5B%5D=previous', '/events?period=invalid'] as $invalidView) {
         [$status, $fallback] = response($invalidView);
         check($status === 200 && substr_count($fallback, 'class="content-panel event-card"') === 4, 'Fall back to safe overview defaults');
     }

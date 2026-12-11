@@ -47,7 +47,7 @@ if ($pagePath === 'updates') {
         <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $pageIcons[$pagePath]; ?>"></use></svg>
         <h1><?php echo escapeHtml($pageName); ?></h1>
         <?php if ($pagePath === 'events'): ?>
-          <a class="events-view" href="<?php echo escapeHtml(eventsUrl($nextEventView, $eventYear)); ?>" title="View" aria-label="<?php echo escapeHtml('View: ' . $eventViews[$eventView] . '. Switch to ' . $eventViews[$nextEventView]); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
+          <a class="events-view" href="<?php echo escapeHtml(eventsUrl($nextEventView, $period)); ?>" title="View" aria-label="<?php echo escapeHtml('View: ' . $eventViews[$eventView] . '. Switch to ' . $eventViews[$nextEventView]); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
         <?php else: ?>
           <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $pageIcons[$pagePath]; ?>"></use></svg>
         <?php endif; ?>
@@ -59,19 +59,21 @@ if ($pagePath === 'updates') {
           <iframe class="soundcloud-player" title="Arctica / Antarctica on SoundCloud" width="100%" height="450" scrolling="no" allow="autoplay; encrypted-media" src="<?php echo escapeHtml($siteContent['soundcloud_embed']); ?>"></iframe>
         </section>
       <?php elseif ($pagePath === 'events'): ?>
-        <nav class="events-filter" aria-label="Event year">
-          <?php foreach (array_merge([''], $eventYears) as $year): ?>
-            <a href="<?php echo escapeHtml(eventsUrl($eventView, $year)); ?>"<?php if ($year === $eventYear): ?> aria-current="true"<?php endif; ?>><?php echo $year === '' ? 'All' : escapeHtml($year); ?></a>
+        <form class="events-filter" action="/events" method="get" aria-label="Event period">
+          <input type="hidden" name="view" value="<?php echo $eventView; ?>">
+          <?php foreach ($periods as $value => $label): ?>
+            <label><input type="radio" name="period" value="<?php echo $value; ?>"<?php if ($period === $value) echo ' checked'; ?>> <?php echo $label; ?></label>
           <?php endforeach; ?>
-        </nav>
-        <section aria-labelledby="previous-heading">
-          <h2 id="previous-heading" class="section-heading">Previous</h2>
+          <noscript><button type="submit">Show events</button></noscript>
+        </form>
+        <section aria-label="Events">
+          <p class="section-heading"><?php echo count($visibleEvents) . (count($visibleEvents) === 1 ? ' event' : ' events'); ?></p>
           <?php if ($eventView === 'table'): ?>
             <?php require __DIR__ . '/events-table.php'; ?>
           <?php else: ?>
           <div class="event-grid<?php if ($eventView === 'details') echo ' event-list'; ?>">
             <?php foreach ($visibleEvents as $event): ?>
-              <?php $entryUrl = escapeHtml(eventsUrl($eventView, $eventYear, $event['date'])); ?>
+              <?php $entryUrl = escapeHtml(eventsUrl($eventView, $period, $event['date'])); ?>
               <article class="content-panel event-card">
                 <div class="event-details">
                   <h3><a href="<?php echo $entryUrl; ?>"><?php echo escapeHtml($event['name']); ?></a></h3>
@@ -93,9 +95,9 @@ if ($pagePath === 'updates') {
         </section>
       <?php elseif ($pagePath === 'event'): ?>
         <nav class="event-navigation" aria-label="Event navigation">
-          <a href="<?php echo escapeHtml(eventsUrl($eventView, $eventYear, $previousEvent['date'])); ?>" aria-label="Previous event" title="Show previous event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_left"></use></svg></a>
-          <a class="events-view" href="<?php echo escapeHtml(eventsUrl($eventView, $eventYear)); ?>" aria-label="<?php echo escapeHtml('Back to ' . $eventViews[$eventView] . ' view'); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
-          <a href="<?php echo escapeHtml(eventsUrl($eventView, $eventYear, $nextEvent['date'])); ?>" aria-label="Next event" title="Show next event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_right"></use></svg></a>
+          <a href="<?php echo escapeHtml(eventsUrl($eventView, $period, $previousEvent['date'])); ?>" aria-label="Previous event" title="Show previous event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_left"></use></svg></a>
+          <a class="events-view" href="<?php echo escapeHtml(eventsUrl($eventView, $period)); ?>" aria-label="<?php echo escapeHtml('Back to ' . $eventViews[$eventView] . ' view'); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
+          <a href="<?php echo escapeHtml(eventsUrl($eventView, $period, $nextEvent['date'])); ?>" aria-label="Next event" title="Show next event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_right"></use></svg></a>
         </nav>
         <section class="content-panel">
           <dl class="event-metadata">

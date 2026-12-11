@@ -12,7 +12,7 @@ if ($eventIndex === false) {
 $event = $siteContent['events'][$eventIndex];
 $navigationIndex = array_search($date, array_column($visibleEvents, 'date'), true);
 if ($navigationIndex === false) {
-    $eventYear = '';
+    $period = 'all';
     $visibleEvents = $siteContent['events'];
     $navigationIndex = $eventIndex;
 }

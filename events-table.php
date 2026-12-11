@@ -18,7 +18,7 @@ $eventColumns = [
     </thead>
     <tbody>
       <?php foreach ($visibleEvents as $entry): ?>
-        <?php $entryUrl = escapeHtml(eventsUrl($eventView, $eventYear, $entry['date'])); ?>
+        <?php $entryUrl = escapeHtml(eventsUrl($eventView, $period, $entry['date'])); ?>
         <tr>
           <td class="events-photo-column">
             <a href="<?php echo $entryUrl; ?>" aria-label="<?php echo escapeHtml('Open ' . $entry['name']); ?>">

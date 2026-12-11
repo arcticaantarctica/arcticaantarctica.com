@@ -276,9 +276,8 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 }
 
 .events-view { display: flex; flex-shrink: 0; }
-.events-filter { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
-.events-filter a { color: var(--white); display: block; padding: 4px 10px; }
-.events-filter a[aria-current] { background: var(--grey1); color: var(--color1); }
+.events-filter { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: center; }
+.events-filter label, .events-filter input { cursor: pointer; }
 .event-list { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 800px) {
   .event-list .event-card { align-items: center; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

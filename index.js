@@ -178,6 +178,10 @@ function setupSitePlay() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.events-filter input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => input.form.requestSubmit());
+  });
+
   const actions = {
     'toggle-menu-button': toggleMenu,
     'toggle-settings-panel-button': toggleSettingsPanel,
