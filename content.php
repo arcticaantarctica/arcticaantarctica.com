@@ -49,7 +49,7 @@ if ($pagePath === 'updates') {
         <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $pageIcons[$pagePath]; ?>"></use></svg>
         <h1><?php echo escapeHtml($pageName); ?></h1>
         <?php if ($pagePath === 'events'): ?>
-          <a class="events-view" href="<?php echo escapeHtml(eventsUrl($nextEventView, $period)); ?>" title="View" aria-label="<?php echo escapeHtml('View: ' . $eventViews[$eventView] . '. Switch to ' . $eventViews[$nextEventView]); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
+          <a class="events-view" data-view-control href="<?php echo escapeHtml(eventsUrl($nextEventView, $period)); ?>" title="View" aria-label="<?php echo escapeHtml('View: ' . $eventViews[$eventView] . '. Switch to ' . $eventViews[$nextEventView]); ?>"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
         <?php else: ?>
           <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $pageIcons[$pagePath]; ?>"></use></svg>
         <?php endif; ?>
@@ -100,7 +100,7 @@ if ($pagePath === 'updates') {
       <?php elseif ($pagePath === 'event'): ?>
         <nav class="event-navigation" aria-label="Event navigation">
           <a href="<?php echo escapeHtml(eventsUrl($eventView, $period, $previousEvent['date'])); ?>" aria-label="Previous event" title="Show previous event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_left"></use></svg></a>
-          <a class="events-view" href="<?php echo escapeHtml(eventsUrl($eventView, $period)); ?>" aria-label="<?php echo escapeHtml('Back to ' . $eventViews[$eventView] . ' view'); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
+          <a class="events-view" data-view-control href="<?php echo escapeHtml(eventsUrl($eventView, $period)); ?>" aria-label="<?php echo escapeHtml('Back to ' . $eventViews[$eventView] . ' view'); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
           <a href="<?php echo escapeHtml(eventsUrl($eventView, $period, $nextEvent['date'])); ?>" aria-label="Next event" title="Show next event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_right"></use></svg></a>
         </nav>
         <section class="content-panel content-frame">
