@@ -12,10 +12,10 @@ Event posters come from the existing MC Peko event archive. The 2015 concert
 photo comes from the earlier MC Peko photo archive, and the 2017 photo comes
 from the Nikon documentation in the band archive. The Events overview displays
 available photos and a calendar placeholder when no photo is available. One
-View button cycles Grid (default), Details, and a sortable Table with saved
-column widths. The year filter is retained across views and event navigation.
-Event
-pages display the event photo above its poster when available, with a calendar
+View button cycles Grid (default), List, and a sortable Table with saved
+column widths. The List and Table URLs are `/events?view=list` and
+`/events?view=table`. The period filter is retained across views and event
+navigation. Reset restores unfiltered Grid. Event pages display the event photo above its poster when available, with a calendar
 placeholder for missing posters.
 Event photos and placeholders use a centered 16:9 display frame capped at
 1024px. The frame crops with `object-fit: cover` without changing source files.

@@ -1,8 +1,11 @@
 <?php
 // Events overview state, also retained when browsing individual events.
-$eventViews = ['grid' => 'Grid', 'details' => 'Details', 'table' => 'Table'];
+$eventViews = ['grid' => 'Grid', 'list' => 'List', 'table' => 'Table'];
 $eventView = $_GET['view'] ?? 'grid';
-if (!is_string($eventView) || !isset($eventViews[$eventView])) $eventView = 'grid';
+if (!is_string($eventView) || !isset($eventViews[$eventView])) {
+    http_response_code(400);
+    exit('Invalid Events view.');
+}
 
 $periods = ['all' => 'All', 'upcoming' => 'Upcoming', 'previous' => 'Previous'];
 $period = $_GET['period'] ?? 'all';
@@ -16,8 +19,8 @@ foreach ($siteContent['events'] as $entry) {
 usort($groups['upcoming'], static fn ($a, $b) => $a['date'] <=> $b['date']);
 $visibleEvents = $period === 'all' ? array_merge($groups['upcoming'], $groups['previous']) : $groups[$period];
 $nextEventView = match ($eventView) {
-    'grid' => 'details',
-    'details' => 'table',
+    'grid' => 'list',
+    'list' => 'table',
     default => 'grid',
 };
 

@@ -75,7 +75,7 @@ if ($pagePath === 'updates') {
           <?php if ($eventView === 'table'): ?>
             <?php require __DIR__ . '/events-table.php'; ?>
           <?php else: ?>
-          <div class="event-grid<?php if ($eventView === 'details') echo ' event-list'; ?>">
+          <div class="event-grid<?php if ($eventView === 'list') echo ' event-list'; ?>">
             <?php foreach ($visibleEvents as $event): ?>
               <?php $entryUrl = escapeHtml(eventsUrl($eventView, $period, $event['date'])); ?>
               <article class="content-panel event-card">
@@ -83,7 +83,7 @@ if ($pagePath === 'updates') {
                   <h3><a href="<?php echo $entryUrl; ?>"><?php echo escapeHtml($event['name']); ?></a></h3>
                   <p><time datetime="<?php echo escapeHtml($event['date']); ?>"><?php echo escapeHtml((new DateTimeImmutable($event['date']))->format('d-m-Y')); ?></time></p>
                   <p><?php if (isset($event['venue_url'])): ?><a href="<?php echo escapeHtml($event['venue_url']); ?>"><?php endif; ?><?php echo escapeHtml($event['venue']); ?><?php if (isset($event['venue_url'])): ?> <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a><?php endif; ?><br><?php echo escapeHtml($event['location']); ?></p>
-                  <?php if ($eventView === 'details' && isset($event['url'])): ?>
+                  <?php if ($eventView === 'list' && isset($event['url'])): ?>
                     <p><a href="<?php echo escapeHtml($event['url']); ?>">Facebook event <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
                   <?php endif; ?>
                 </div>
