@@ -285,7 +285,7 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
 }
 .events-table-scroll { max-width: 100%; overflow-x: auto; }
 .events-table { text-align: left; width: 100%; min-width: 592px; }
-.events-table th, .events-table td { font-size: 16px; padding: 4px 8px; }
+.events-table th, .events-table td { font-size: 16px; padding: 4px 8px; text-align: left; }
 .events-table th button {
   background: transparent;
   border: 0;
