@@ -134,9 +134,25 @@ if (($argv[1] ?? '') === '--http') {
         check(str_contains($detail, '<dt><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#world"></use></svg>Location</dt>') && str_contains($detail, '<dd>' . escapeHtml($event['location']) . '</dd>'), 'Show the location with its icon');
         check(str_contains($detail, '<dt><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#facebook"></use></svg>Event</dt>') && str_contains($detail, 'href="' . escapeHtml($event['url']) . '">Facebook event <svg class="external-link-icon"'), 'Show the Facebook event link with its icon');
         foreach ($siteContent['events'] as $otherEvent) {
-            if ($otherEvent['date'] !== $event['date'] && isset($otherEvent['photo'])) check(!str_contains($detail, $otherEvent['photo']['src']), 'Keep other event photos off this event page');
+            if ($otherEvent['date'] !== $event['date'] && isset($otherEvent['photo'])) check(!str_contains($detail, 'src="' . escapeHtml($otherEvent['photo']['src']) . '"'), 'Keep other event photos off this event page');
             if ($otherEvent['date'] !== $event['date'] && isset($otherEvent['poster'])) check(!str_contains($detail, $otherEvent['poster']['src']), 'Keep other event posters off the event page');
         }
+    }
+    check(str_contains($page, 'aria-label="View: Grid. Switch to Details"'), 'Default to Grid with a single View control');
+    [$status, $detailsView] = response('/events?view=details&year=2016');
+    check($status === 200 && substr_count($detailsView, 'class="content-panel event-card"') === 2, 'Filter Details to the selected year');
+    check(str_contains($detailsView, 'aria-label="View: Details. Switch to Table"') && str_contains($detailsView, 'href="/events?view=table&amp;year=2016"'), 'Keep the year when cycling to Table');
+    [$status, $tableView] = response('/events?view=table&year=2016');
+    check($status === 200 && substr_count($tableView, '<time datetime="2016-') === 2, 'Keep the selected year in Table');
+    check(str_contains($tableView, 'aria-label="View: Table. Switch to Grid"') && str_contains($tableView, 'href="/events?year=2016"'), 'Keep the year when cycling to Grid');
+    check(str_contains($tableView, 'class="events-table sortable resizable-columns"') && str_contains($tableView, 'src="/sort_table.js?v='), 'Reuse table sorting and saved column resizing');
+    check(!str_contains($detailsView, 'src="/sort_table.js?v='), 'Load the sorter only in Table view');
+    [$status, $eventFromTable] = response('/event?a=2016-10-29&view=table&year=2016');
+    check($status === 200 && str_contains($eventFromTable, 'href="/event?a=2016-05-21&amp;view=table&amp;year=2016" aria-label="Next event"'), 'Keep the view and year in adjacent event navigation');
+    check(str_contains($eventFromTable, 'href="/events?view=table&amp;year=2016" aria-label="Back to Table view"'), 'Return to the filtered Table');
+    foreach (['/events?view%5B%5D=table', '/events?year%5B%5D=2016', '/events?year=1900'] as $invalidView) {
+        [$status, $fallback] = response($invalidView);
+        check($status === 200 && substr_count($fallback, 'class="content-panel event-card"') === 4, 'Fall back to safe overview defaults');
     }
     foreach (['/event', '/event?a=missing', '/event?a%5B%5D=2017-03-04'] as $path) check(response($path)[0] === 404, 'Reject invalid event identifiers');
     [$status, , $headers] = response('/event.php?a=2017-03-04');
@@ -146,7 +162,7 @@ if (($argv[1] ?? '') === '--http') {
     [, $page] = response('/about');
     check(str_contains($page, '<p>Arctica / Antarctica is a Norwegian polar ambient band.</p>'), 'Describe the band on About');
     foreach ($siteContent['events'] as $event) {
-        if (isset($event['photo'])) check(!str_contains($page, $event['photo']['src']), 'Keep event photos on the Events overview');
+        if (isset($event['photo'])) check(!str_contains($page, 'src="' . escapeHtml($event['photo']['src']) . '"'), 'Keep event photos on the Events overview');
     }
     check(str_contains($page, '<h2>Lineup:</h2>'), 'Label the lineup');
     check($siteContent['lineup'] === ['Ole Peko Sørensen', 'Jonas Qvale', 'Jon Martens Holm'], 'Use the requested lineup in order');

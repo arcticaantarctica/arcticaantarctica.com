@@ -7,6 +7,7 @@ $description = escapeHtml($siteContent['description']);
 ?>
 <title><?php echo $pageTitle; ?></title>
 <meta charset="utf-8">
+<?php if ($pagePath === 'events' && $eventView === 'table'): ?><script src="/sort_table.js?v=<?php echo filemtime(__DIR__ . '/sort_table.js'); ?>" defer></script><?php endif; ?>
 <script src="/resize_table.js?v=<?php echo filemtime(__DIR__ . '/resize_table.js'); ?>" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="<?php echo $description; ?>">

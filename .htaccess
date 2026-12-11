@@ -5,7 +5,7 @@ RewriteEngine On
     </IfModule>
 </IfModule>
 RewriteRule ^(?:data|tests|\.git)(?:/|$) - [F,L]
-<FilesMatch "^(?:functions|head|toc|footer|content)\.php$">
+<FilesMatch "^(?:functions|head|toc|footer|content|events-view|events-table)\.php$">
     Require all denied
 </FilesMatch>
 RewriteCond %{HTTPS} off [OR]

@@ -11,7 +11,10 @@ with the same Git history feed format used by the other sites.
 Event posters come from the existing MC Peko event archive. The 2015 concert
 photo comes from the earlier MC Peko photo archive, and the 2017 photo comes
 from the Nikon documentation in the band archive. The Events overview displays
-available photos and a calendar placeholder when no photo is available. Event
+available photos and a calendar placeholder when no photo is available. One
+View button cycles Grid (default), Details, and a sortable Table with saved
+column widths. The year filter is retained across views and event navigation.
+Event
 pages display the event photo above its poster when available, with a calendar
 placeholder for missing posters.
 Event photos and placeholders use a centered 16:9 display frame capped at

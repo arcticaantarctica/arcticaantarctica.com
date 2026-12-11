@@ -274,3 +274,28 @@ footer { margin: 20px auto 0; padding: 8px 8px 32px; }
   .event-photo-link, .event-detail-photo, .event-placeholder, .event-poster { margin: 0; max-width: 100%; }
   .event-photo-link, .event-photo, .event-placeholder, .event-poster { width: 100%; }
 }
+
+.events-view { display: flex; flex-shrink: 0; }
+.events-filter { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.events-filter a { color: var(--white); display: block; padding: 4px 10px; }
+.events-filter a[aria-current] { background: var(--grey1); color: var(--color1); }
+.event-list { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 800px) {
+  .event-list .event-card { align-items: center; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.events-table-scroll { max-width: 100%; overflow-x: auto; }
+.events-table { text-align: left; width: 100%; min-width: 592px; }
+.events-table th, .events-table td { font-size: 16px; padding: 4px 8px; }
+.events-table th button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: inherit;
+  font: inherit;
+  padding: 0;
+}
+.events-table .sortable-header { cursor: pointer; }
+.events-table th.column-resize-target { cursor: col-resize; }
+.events-table th[data-column-key="date"] { width: 115px; }
+.events-table .events-photo-column { text-align: center; width: 40px; }
+.events-photo-column :is(img, svg) { display: inline-block; height: 16px; object-fit: cover; vertical-align: middle; width: 16px; }
