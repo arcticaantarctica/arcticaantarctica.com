@@ -39,8 +39,10 @@ if ($pagePath === 'updates') {
       <section class="home-feature">
         <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
         <h1>Arctica / Antarctica</h1>
-        <p><?php echo escapeHtml($siteContent['description']); ?></p>
-        <p><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
+        <div class="content-frame">
+          <p><?php echo escapeHtml($siteContent['description']); ?></p>
+          <p><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
+        </div>
       </section>
     <?php else: ?>
       <div class="top-line">
@@ -54,8 +56,10 @@ if ($pagePath === 'updates') {
       </div>
       <?php if ($pagePath === 'releases'): ?>
         <section class="content-panel">
-          <h2><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Arctica / Antarctica on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></h2>
-          <p>Our first concert, recorded and released on SoundCloud.</p>
+          <div class="content-frame">
+            <h2><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Arctica / Antarctica on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></h2>
+            <p>Our first concert, recorded and released on SoundCloud.</p>
+          </div>
           <iframe class="soundcloud-player" title="Arctica / Antarctica on SoundCloud" width="100%" height="450" scrolling="no" allow="autoplay; encrypted-media" src="<?php echo escapeHtml($siteContent['soundcloud_embed']); ?>"></iframe>
         </section>
       <?php elseif ($pagePath === 'events'): ?>
@@ -67,7 +71,7 @@ if ($pagePath === 'updates') {
           <noscript><button type="submit">Show events</button></noscript>
         </form>
         <section aria-label="Events">
-          <p class="section-heading"><?php echo count($visibleEvents) . (count($visibleEvents) === 1 ? ' event' : ' events'); ?></p>
+          <p class="section-heading content-frame"><?php echo count($visibleEvents) . (count($visibleEvents) === 1 ? ' event' : ' events'); ?></p>
           <?php if ($eventView === 'table'): ?>
             <?php require __DIR__ . '/events-table.php'; ?>
           <?php else: ?>
@@ -99,7 +103,7 @@ if ($pagePath === 'updates') {
           <a class="events-view" href="<?php echo escapeHtml(eventsUrl($eventView, $period)); ?>" aria-label="<?php echo escapeHtml('Back to ' . $eventViews[$eventView] . ' view'); ?>" title="View"><svg class="icons" aria-hidden="true"><use href="/icons.svg#view_<?php echo $eventView; ?>"></use></svg></a>
           <a href="<?php echo escapeHtml(eventsUrl($eventView, $period, $nextEvent['date'])); ?>" aria-label="Next event" title="Show next event"><svg class="icons" aria-hidden="true"><use href="/icons.svg#chevron_right"></use></svg></a>
         </nav>
-        <section class="content-panel">
+        <section class="content-panel content-frame">
           <dl class="event-metadata">
             <div>
               <dt><svg class="entry-metadata-icon" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg>Date</dt>
@@ -128,7 +132,7 @@ if ($pagePath === 'updates') {
           <div class="event-placeholder" role="img" aria-label="Event poster not available"><svg class="icons" aria-hidden="true"><use href="/icons.svg#calendar"></use></svg></div>
         <?php endif; ?>
       <?php elseif ($pagePath === 'about'): ?>
-        <section class="content-panel">
+        <section class="content-panel content-frame">
           <p><?php echo escapeHtml($siteContent['description']); ?></p>
           <h2>Lineup:</h2>
           <ul class="plain-list"><?php foreach ($siteContent['lineup'] as $member): ?><li><?php echo escapeHtml($member); ?></li><?php endforeach; ?></ul>
@@ -172,7 +176,7 @@ if ($pagePath === 'updates') {
           </form>
         </section>
       <?php elseif ($pagePath === 'links'): ?>
-        <section class="content-panel">
+        <section class="content-panel content-frame">
           <h2>Polar resources</h2>
           <ul class="plain-list"><?php foreach ($siteContent['links'] as $link): ?><li><a href="<?php echo escapeHtml($link['url']); ?>"><?php echo escapeHtml($link['name']); ?> <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></li><?php endforeach; ?></ul>
         </section>
