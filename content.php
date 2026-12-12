@@ -37,11 +37,12 @@ if ($pagePath === 'updates') {
   <main id="main">
     <?php if ($pagePath === ''): ?>
       <section class="home-feature content-frame site-intro-frame">
-        <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
         <h1>Arctica / Antarctica</h1>
-        <p class="site-intro"><?php echo escapeHtml($siteContent['description']); ?></p>
-        <p><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
+        <p class="site-intro"><?php echo escapeHtml($siteContent['description']); ?> <a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a>.</p>
       </section>
+      <div class="home-feature content-frame home-logo-panel">
+        <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
+      </div>
     <?php else: ?>
       <div class="top-line">
         <svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $pageIcons[$pagePath]; ?>"></use></svg>

@@ -198,7 +198,9 @@ body.toc-lock, body.settings-lock { overflow: hidden; }
   margin: 16px 0;
 }
 .home-feature { padding: var(--text-panel-padding); }
-.brand-mark { display: block; height: auto; margin: 0 auto 24px; max-width: 100%; width: 288px; }
+.home-feature > .site-intro { margin-block-end: 0; }
+.home-logo-panel { margin-block-start: var(--section-gap); }
+.brand-mark { display: block; height: auto; margin: 0 auto; max-width: 100%; width: 288px; }
 .content-panel { margin: 16px 0; overflow-wrap: anywhere; padding: var(--text-panel-padding); }
 .content-panel p:last-child { margin-bottom: 0; }
 .soundcloud-player { border: 0; display: block; margin: 0 auto; max-width: 480px; width: 100%; }
