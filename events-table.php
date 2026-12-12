@@ -12,7 +12,7 @@ $eventColumns = [
     <thead>
       <tr>
         <?php foreach ($eventColumns as $key => [$label, $sortType]): ?>
-          <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($sortType === ''): ?> class="sorttable_nosort events-photo-column" data-table-photo-column title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php else: ?> data-sort-type="<?php echo $sortType; ?>"<?php endif; ?><?php if ($key === 'date'): ?> data-sort-default="desc"<?php endif; ?>><?php if ($sortType !== ''): ?><button type="button"><?php echo $label; ?></button><?php endif; ?></th>
+          <th scope="col" data-column-key="<?php echo $key; ?>"<?php if ($sortType === ''): ?> class="sorttable_nosort events-photo-column" title="<?php echo $label; ?>" aria-label="<?php echo $label; ?>"<?php else: ?> data-sort-type="<?php echo $sortType; ?>"<?php endif; ?><?php if ($key === 'date'): ?> data-sort-default="desc"<?php endif; ?>><?php if ($sortType !== ''): ?><button type="button"><?php echo $label; ?></button><?php endif; ?></th>
         <?php endforeach; ?>
       </tr>
     </thead>
@@ -20,7 +20,7 @@ $eventColumns = [
       <?php foreach ($visibleEvents as $entry): ?>
         <?php $entryUrl = escapeHtml(eventsUrl($eventView, $period, $entry['date'])); ?>
         <tr>
-          <td class="events-photo-column" data-table-photo>
+          <td class="events-photo-column">
             <a href="<?php echo $entryUrl; ?>" aria-label="<?php echo escapeHtml('Open ' . $entry['name']); ?>">
               <?php if (isset($entry['photo'])): ?>
                 <img src="<?php echo escapeHtml($entry['photo']['src']); ?>" alt="" width="16" height="16" loading="lazy">
