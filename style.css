@@ -101,8 +101,10 @@ body {
   padding-top: 64px;
   text-align: center;
 }
-h1, h2, h3 { font-size: 28px; line-height: 1.25; margin: 0; }
-h2, h3 { font-size: 26px; }
+h1, h2, h3 {
+  margin: 0;
+}
+
 p { margin: 16px 0; }
 a { color: var(--color1); text-decoration: none; }
 a:visited { color: var(--color2); }
