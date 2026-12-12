@@ -36,13 +36,11 @@ if ($pagePath === 'updates') {
   <?php require __DIR__ . '/toc.php'; ?>
   <main id="main">
     <?php if ($pagePath === ''): ?>
-      <section class="home-feature">
+      <section class="home-feature content-frame">
         <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
-        <div class="content-frame">
-          <h1>Arctica / Antarctica</h1>
-          <p><?php echo escapeHtml($siteContent['description']); ?></p>
-          <p><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
-        </div>
+        <h1>Arctica / Antarctica</h1>
+        <p><?php echo escapeHtml($siteContent['description']); ?></p>
+        <p><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
       </section>
     <?php else: ?>
       <div class="top-line">
