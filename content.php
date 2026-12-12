@@ -37,8 +37,8 @@ if ($pagePath === 'updates') {
   <main id="main">
     <?php if ($pagePath === ''): ?>
       <section class="home-feature content-frame site-intro-frame">
-        <h1>Arctica / Antarctica</h1>
-        <p class="site-intro"><?php echo escapeHtml($siteContent['description']); ?> <a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a>.</p>
+        <h1 class="sr-only">Arctica / Antarctica</h1>
+        <p class="site-intro">Arctica / Antarctica is a Norwegian polar ambient band consisting of Ole Peko Sørensen, Jonas Qvale and Jon Martens Holm. We have played four concerts. <a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a>.</p>
       </section>
       <div class="home-feature content-frame home-logo-panel">
         <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
