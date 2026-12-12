@@ -36,7 +36,7 @@ if ($pagePath === 'updates') {
   <?php require __DIR__ . '/toc.php'; ?>
   <main id="main">
     <?php if ($pagePath === ''): ?>
-      <section class="home-feature content-frame">
+      <section class="home-feature content-frame site-intro-frame">
         <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
         <h1>Arctica / Antarctica</h1>
         <p class="site-intro"><?php echo escapeHtml($siteContent['description']); ?></p>
