@@ -39,7 +39,7 @@ if ($pagePath === 'updates') {
       <section class="home-feature content-frame">
         <img class="brand-mark" src="<?php echo escapeHtml($siteContent['logo']); ?>" alt="" width="768" height="768">
         <h1>Arctica / Antarctica</h1>
-        <p><?php echo escapeHtml($siteContent['description']); ?></p>
+        <p class="site-intro"><?php echo escapeHtml($siteContent['description']); ?></p>
         <p><a href="<?php echo escapeHtml($siteContent['soundcloud']); ?>">Listen on SoundCloud <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a></p>
       </section>
     <?php else: ?>
