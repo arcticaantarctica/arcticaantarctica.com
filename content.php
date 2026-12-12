@@ -79,7 +79,7 @@ if ($pagePath === 'updates') {
               <?php $entryUrl = escapeHtml(eventsUrl($eventView, $period, $event['date'])); ?>
               <article class="content-panel event-card">
                 <div class="event-details">
-                  <h3><a href="<?php echo $entryUrl; ?>"><?php echo escapeHtml($event['name']); ?></a></h3>
+                  <h2><a href="<?php echo $entryUrl; ?>"><?php echo escapeHtml($event['name']); ?></a></h2>
                   <p><time datetime="<?php echo escapeHtml($event['date']); ?>"><?php echo escapeHtml((new DateTimeImmutable($event['date']))->format('d-m-Y')); ?></time></p>
                   <p><?php if (isset($event['venue_url'])): ?><a href="<?php echo escapeHtml($event['venue_url']); ?>"><?php endif; ?><?php echo escapeHtml($event['venue']); ?><?php if (isset($event['venue_url'])): ?> <svg class="external-link-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#external"></use></svg></a><?php endif; ?><br><?php echo escapeHtml($event['location']); ?></p>
                   <?php if ($eventView === 'list' && isset($event['url'])): ?>
