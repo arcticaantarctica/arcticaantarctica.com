@@ -20,6 +20,7 @@
           ['contact', 'Contact', 'person'],
           ['links', 'Links', 'world'],
           ['updates', 'Updates', 'github'],
+          ['stats', 'Stats', 'cake_diagram'],
         ] as [$path, $label, $icon]): ?>
           <li><a href="/<?php echo $path; ?>"<?php if ($pagePath === $path || ($pagePath === 'event' && $path === 'events')): ?> aria-current="page"<?php endif; ?>><svg class="icons" aria-hidden="true"><use href="/icons.svg#<?php echo $icon; ?>"></use></svg><?php echo $label; ?></a></li>
         <?php endforeach; ?>
